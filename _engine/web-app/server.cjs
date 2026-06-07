@@ -79,6 +79,7 @@ app.post('/api/generate', (req, res) => {
     topic, 
     ready: false, 
     status: "researching",
+    logs: [],
     modules: [{ id: 'initial', title: 'Wprowadzenie', icon: 'Library' }] 
   }, null, 2));
 
@@ -97,11 +98,15 @@ app.post('/api/generate-lesson', (req, res) => {
   const { topic, lessonId } = req.body;
   console.log(`[ENGINE] 🤖 Synteza Lekcji na żądanie: [${lessonId}] dla tematu [${topic}]`);
   
-  // Log for AI Agent to pick up
-  console.log(`[AGENT_SIGNAL] GENERATE_LESSON lessonId="${lessonId}" topic="${topic}"`);
-
   // Set status to creating immediately
   updateMultimediaStatus(lessonId, { status: "creating", progress: 15 });
+
+  // Update course_metadata.json to notify agent_orchestrator
+  if (fs.existsSync(META_FILE)) {
+      let meta = JSON.parse(fs.readFileSync(META_FILE, 'utf8'));
+      meta.generate_lesson = lessonId;
+      fs.writeFileSync(META_FILE, JSON.stringify(meta, null, 2));
+  }
 
   res.json({ success: true, lessonId, status: "queued" });
 });

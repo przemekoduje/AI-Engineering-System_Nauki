@@ -1,12 +1,32 @@
 {
-  "topic": "chce poznac zasady dynamiki newtona",
+  "topic": "Tajemnice czarnych dziur i zakrzywianie czasoprzestrzeni",
   "ready": false,
   "status": "researching",
+  "logs": [
+    "\ud83d\udcd2 Tworz\u0119 nowy notatnik NotebookLM dla: 'Tajemnice czarnych dziur i zakrzywianie czasoprzestrzeni'...",
+    "\u2705 Notatnik utworzony (ID: 99530df3...).",
+    "\ud83d\udd0d Szukam \u017ar\u00f3de\u0142 w sieci (DuckDuckGo)...",
+    "Dodaj\u0119 \u017ar\u00f3d\u0142o: https://pl.wikipedia.org/wiki/Czarna_dziura",
+    "Dodaj\u0119 \u017ar\u00f3d\u0142o: https://tech.wp.pl/odkryli-tajemnice-czarnych-dziur-nowa-teoria-moze-wszystko-zmienic,7141063043472192a",
+    "Dodaj\u0119 \u017ar\u00f3d\u0142o: https://vademecum-astronomii.pl/czarn-dziura/",
+    "Dodaj\u0119 \u017ar\u00f3d\u0142o: http://www.stma.pl/wp-content/uploads/2013/10/model-czarnej-dziury-.pdf",
+    "\u2705 \u0179r\u00f3d\u0142a wgrane. Czekam 25 sekund na zindeksowanie w modelu Gemini...",
+    "\ud83e\udde0 Projektuj\u0119 logiczn\u0105 struktur\u0119 kursu na bazie dodanych \u017ar\u00f3de\u0142...",
+    "\u2705 Zbudowano architektur\u0119 kursu.",
+    "\u270d\ufe0f Opracowuj\u0119 materia\u0142y dla modu\u0142u: Wprowadzenie: Czym jest czarna dziura i historia badawcza...",
+    "\u2705 Zapisano modu\u0142: lesson-1",
+    "\u270d\ufe0f Opracowuj\u0119 materia\u0142y dla modu\u0142u: Mechanizmy powstawania i rodzaje czarnych dziur...",
+    "\u2705 Zapisano modu\u0142: lesson-2",
+    "\u270d\ufe0f Opracowuj\u0119 materia\u0142y dla modu\u0142u: Anatomia czarnej dziury: Horyzont zdarze\u0144, dysk akrecyjny i osobliwo\u015b\u0107...",
+    "\u2705 Zapisano modu\u0142: lesson-3",
+    "\u270d\ufe0f Opracowuj\u0119 materia\u0142y dla modu\u0142u: Zakrzywienie czasoprzestrzeni: Up\u0142yw czasu i spaghettizacja..."
+  ],
   "modules": [
     {
       "id": "initial",
       "title": "Wprowadzenie",
       "icon": "Library"
     }
-  ]
+  ],
+  "notebook_id": "99530df3-36b7-42e2-945e-5f85f6fe78b7"
 }

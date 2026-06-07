@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import Markdown from 'markdown-to-jsx';
 import { BookOpen, Library, Award, CheckCircle, X, Play, ChevronRight, Loader2, Download, Video, Search, ArrowRight } from 'lucide-react';
 
@@ -18,6 +18,17 @@ function App() {
   const [isPlaying, setIsPlaying] = useState(false);
   const [duration, setDuration] = useState(0);
   const [currentTime, setCurrentTime] = useState(0);
+  const logsEndRef = useRef<HTMLDivElement>(null);
+  const [recentTopics, setRecentTopics] = useState<string[]>([]);
+
+  useEffect(() => {
+    const saved = localStorage.getItem('recentTopics');
+    if (saved) {
+      try {
+        setRecentTopics(JSON.parse(saved));
+      } catch (e) {}
+    }
+  }, []);
 
   const formatTime = (time: number) => {
     if (isNaN(time)) return '00:00';
@@ -44,6 +55,7 @@ function App() {
 
   // Load dynamic modules only when ready
   const [isSyllabusReady, setIsSyllabusReady] = useState(false);
+  const [logs, setLogs] = useState<string[]>([]);
 
   useEffect(() => {
     if (view === 'dashboard') {
@@ -53,6 +65,7 @@ function App() {
           const data = await res.json();
           
           if (data.ready) {
+            setLogs(data.logs || []);
             const mapped = data.modules.map(m => ({
               ...m,
               icon: m.icon === 'Library' ? <Library size={18} /> : <BookOpen size={18} />
@@ -61,6 +74,7 @@ function App() {
             setIsSyllabusReady(true);
             setIsLoadingContent(false);
           } else {
+            setLogs(data.logs || []);
             setIsSyllabusReady(false);
           }
         } catch (err) {
@@ -69,10 +83,17 @@ function App() {
       };
       
       fetchMetadata();
-      const interval = setInterval(fetchMetadata, 3000); // Poll for syllabus readiness
+      const interval = setInterval(fetchMetadata, 1000); // Poll for syllabus readiness and logs
       return () => clearInterval(interval);
     }
   }, [view, topic]);
+
+  // Auto-scroll logs to bottom
+  useEffect(() => {
+    if (logsEndRef.current) {
+      logsEndRef.current.scrollIntoView({ behavior: 'smooth' });
+    }
+  }, [logs]);
 
   // Poll for multimedia status
   useEffect(() => {
@@ -127,6 +148,12 @@ Przygotowuję dla Ciebie spersonalizowany kurs. W procesie wykorzystuję **Deep 
         `;
         if (lessonContent !== waitingCta) setLessonContent(waitingCta);
         setIsLoadingContent(false);
+        return;
+      }
+
+      if (statusObj.status === 'creating' || statusObj.status === 'researching') {
+        setLessonContent('');
+        setIsLoadingContent(true);
         return;
       }
 
@@ -187,12 +214,21 @@ Przygotowuję dla Ciebie spersonalizowany kurs. W procesie wykorzystuję **Deep 
     }
   }, [lessonContent]);
 
-  const handleStart = (e) => {
-    e.preventDefault();
-    if (!topic.trim()) return;
+  const handleStart = (e: any, forcedTopic?: string) => {
+    if (e && e.preventDefault) e.preventDefault();
+    const finalTopic = forcedTopic || topic;
+    if (!finalTopic.trim()) return;
     
+    // Zapisz do historii
+    setRecentTopics(prev => {
+      const newTopics = [finalTopic, ...prev.filter(t => t !== finalTopic)].slice(0, 5);
+      localStorage.setItem('recentTopics', JSON.stringify(newTopics));
+      return newTopics;
+    });
+
     // Reset state for new topic (Tabula Rasa)
     setIsSyllabusReady(false);
+    setTopic(finalTopic);
     setModules([{ id: 'initial', title: 'Wprowadzenie', icon: <Library size={18} /> }]);
     setLessonContent('');
     setActiveTab('initial');
@@ -202,7 +238,7 @@ Przygotowuję dla Ciebie spersonalizowany kurs. W procesie wykorzystuję **Deep 
     fetch('/api/generate', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ topic })
+      body: JSON.stringify({ topic: finalTopic })
     });
   };
 
@@ -268,12 +304,29 @@ Przygotowuję dla Ciebie spersonalizowany kurs. W procesie wykorzystuję **Deep 
               <ArrowRight size={20} />
             </button>
           </form>
-          <div style={{ marginTop: '2rem', display: 'flex', gap: '1rem', justifyContent: 'center' }}>
-            <span style={{ color: 'var(--text-secondary)', fontSize: '0.9rem' }}>Popularne: </span>
-            {['Architektura Agentowa', 'Protokół MCP', 'RAG vs Context'].map(t => (
-              <button key={t} onClick={() => setTopic(t)} style={{ background: 'none', border: 'none', color: 'var(--primary-color)', cursor: 'pointer', fontSize: '0.9rem' }}>{t}</button>
-            ))}
-          </div>
+
+          {recentTopics.length > 0 && (
+            <div className="recent-topics fade-in" style={{ marginTop: '2rem', textAlign: 'center' }}>
+              <p style={{ color: 'rgba(255,255,255,0.5)', fontSize: '0.9rem', marginBottom: '1rem' }}>Ostatnie 5 zadań:</p>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem', justifyContent: 'center' }}>
+                {recentTopics.map((t, i) => (
+                  <button 
+                    key={i} 
+                    onClick={() => handleStart(null, t)}
+                    style={{
+                      background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.1)',
+                      color: 'var(--text-primary)', padding: '0.5rem 1rem', borderRadius: '1.5rem',
+                      fontSize: '0.9rem', cursor: 'pointer', transition: 'all 0.2s ease'
+                    }}
+                    onMouseOver={(e) => e.currentTarget.style.background = 'rgba(255,255,255,0.1)'}
+                    onMouseOut={(e) => e.currentTarget.style.background = 'rgba(255,255,255,0.05)'}
+                  >
+                    {t}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
       </div>
     );
@@ -311,21 +364,54 @@ Przygotowuję dla Ciebie spersonalizowany kurs. W procesie wykorzystuję **Deep 
       <main className="main-content" style={{ paddingBottom: '120px', marginLeft: isSyllabusReady ? '0' : 'auto', marginRight: isSyllabusReady ? '0' : 'auto', maxWidth: isSyllabusReady ? 'none' : '900px' }}>
         {!isSyllabusReady ? (
           <div style={{ 
-            height: '80vh', display: 'flex', flexDirection: 'column', 
-            alignItems: 'center', justifyContent: 'center', textAlign: 'center' 
+            minHeight: '80vh', display: 'flex', flexDirection: 'column', 
+            alignItems: 'center', justifyContent: 'center'
           }} className="fade-in">
-            <div className="icon-pulse" style={{ marginBottom: '2rem' }}>
-              <Loader2 size={64} color="var(--primary-color)" className="spin" />
-            </div>
-            <h1 style={{ fontSize: '2.5rem', fontWeight: 800, marginBottom: '1rem' }}>Moc AI pracuje dla Ciebie</h1>
-            <p style={{ color: 'var(--text-secondary)', fontSize: '1.2rem', maxWidth: '600px' }}>
-              Trwa <b>Deep Research</b> tematu: <span style={{ color: 'var(--primary-color)' }}>{topic}</span>. 
-              Agent analizuje profesjonalne źródła wiedzy, aby stworzyć Twój unikalny spis treści.
+            <h1 style={{ fontSize: '2.5rem', fontWeight: 800, marginBottom: '0.5rem', textAlign: 'center' }}>Budowanie wiedzy...</h1>
+            <p style={{ color: 'var(--text-secondary)', fontSize: '1.2rem', textAlign: 'center', marginBottom: '2rem' }}>
+              Cel: <span style={{ color: 'var(--primary-color)', fontWeight: 700 }}>{topic}</span>
             </p>
-            <div style={{ marginTop: '3rem', display: 'flex', gap: '2rem' }}>
-               <div style={{ fontSize: '0.9rem', color: '#888' }}>🔍 Przeszukiwanie sieci...</div>
-               <div style={{ fontSize: '0.9rem', color: '#888' }}>📚 Analiza źródeł...</div>
-               <div style={{ fontSize: '0.9rem', color: '#888' }}>📝 Planowanie kursu...</div>
+            
+            <div className="chat-container">
+              {/* Wiadomość Użytkownika */}
+              <div className="chat-message user-message fade-in">
+                <div className="avatar user-avatar">U</div>
+                <div className="message-bubble user-bubble">
+                  Proszę o przygotowanie kompletnego kursu na temat: <strong>{topic}</strong>
+                </div>
+              </div>
+
+              {/* Wiadomość Systemu/AI */}
+              <div className="chat-message ai-message fade-in" style={{ animationDelay: '0.2s' }}>
+                <div className="avatar ai-avatar">
+                  <Award size={18} />
+                </div>
+                <div className="message-bubble ai-bubble">
+                  {logs.length === 0 && (
+                    <div className="loading-dots">
+                      <span>.</span><span>.</span><span>.</span>
+                    </div>
+                  )}
+                  <div className="logs-list">
+                    {logs.map((log, index) => {
+                      const isLast = index === logs.length - 1;
+                      // Oczyszczanie logu z początkowych emoji jeśli istnieją (do czystszego widoku)
+                      const cleanLog = log.replace(/^[\u2700-\u27BF\u1F000-\u1F9FF\u2600-\u26FF]\s*/, '');
+                      return (
+                        <div key={index} className={`log-item fade-in ${isLast ? 'active-log' : 'completed-log'}`}>
+                          {isLast ? (
+                            <Loader2 size={16} className="spin icon" />
+                          ) : (
+                            <CheckCircle size={16} className="icon success-icon" />
+                          )}
+                          <span>{cleanLog}</span>
+                        </div>
+                      );
+                    })}
+                    <div ref={logsEndRef} />
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         ) : (
@@ -418,7 +504,14 @@ Przygotowuję dla Ciebie spersonalizowany kurs. W procesie wykorzystuję **Deep 
               onClick={() => {
                 const audio = document.getElementById('global-audio') as HTMLAudioElement;
                 if (audio) {
-                  if (audio.paused) audio.play(); else audio.pause();
+                  if (audio.paused) {
+                    audio.play().catch(err => {
+                      console.warn("Brak pliku audio:", err);
+                      alert("Moduł audio nie został jeszcze wygenerowany dla tej lekcji.");
+                    });
+                  } else {
+                    audio.pause();
+                  }
                 }
               }}
               style={{ 
