@@ -1,0 +1,10 @@
+{
+  "global": {
+    "status": "researching",
+    "progress": 5
+  },
+  "initial": {
+    "status": "ready",
+    "progress": 100
+  }
+}

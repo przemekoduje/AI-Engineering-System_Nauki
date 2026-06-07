@@ -1,0 +1,12 @@
+{
+  "topic": "chce poznac zasady dynamiki newtona",
+  "ready": false,
+  "status": "researching",
+  "modules": [
+    {
+      "id": "initial",
+      "title": "Wprowadzenie",
+      "icon": "Library"
+    }
+  ]
+}

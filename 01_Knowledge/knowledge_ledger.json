@@ -1,0 +1,49 @@
+[
+  {
+    "timestamp": "2026-04-10T17:56:54Z",
+    "topic": "Context Engineering",
+    "nugget": "Długie okno kontekstowe (jak 200k+ tokenów) nie gwarantuje uwagi modelu na wszystkie fakty. Zjawisko 'Lost in the Middle' sprawia, że modele najlepiej pamiętają informacje z początku i końca promptu. Rozwiązaniem jest hierarchiczne układanie kontekstu (RACEF/4C).",
+    "tags": [
+      "foundations",
+      "performance",
+      "best-practices"
+    ]
+  },
+  {
+    "timestamp": "2026-04-10T18:55:00Z",
+    "topic": "Large File Handling",
+    "nugget": "Contextual Chunking: Do każdego fragmentu (chunku) dodawaj metadane (nazwa pliku, nagłówek sekcji), aby LLM zawsze wiedział, skąd pochodzi dany wycinek wiedzy.",
+    "tags": [
+      "RAG",
+      "optimization"
+    ]
+  },
+  {
+    "timestamp": "2026-04-10T18:55:10Z",
+    "topic": "Large File Handling",
+    "nugget": "Cross-Encoder Re-ranking: Najpierw pobierz np. 20 fragmentów, a potem użyj mniejszego modelu, by wybrać z nich tylko 3-5 najbardziej trafnych – to drastycznie ogranicza 'szum'.",
+    "tags": [
+      "quality",
+      "SOTA"
+    ]
+  },
+  {
+    "timestamp": "2026-04-10T18:55:20Z",
+    "topic": "Large File Handling",
+    "nugget": "Query-Focused Summarization: Zamiast wysyłać surowy tekst, poproś mniejszy model (Gemma/Flash) o streszczenie fragmentu pod kątem konkretnego pytania użytkownika.",
+    "tags": [
+      "token-saving",
+      "speed"
+    ]
+  },
+  {
+    "timestamp": "2026-04-10T19:22:00Z",
+    "topic": "User Preference / Core Focus",
+    "nugget": "Główny cel biznesowy: Integracja AI w Mikro-Biznesach. Wszystkie techniczne lekcje (Context Engineering, RAG) muszą być tłumaczone przez pryzmat praktycznego zastosowania w małych firmach, optymalizacji kosztów i łatwości wdrożenia.",
+    "tags": [
+      "strategy",
+      "micro-business",
+      "priority"
+    ]
+  }
+]

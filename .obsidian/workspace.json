@@ -1,0 +1,233 @@
+{
+  "main": {
+    "id": "72304c047b5d82a1",
+    "type": "split",
+    "children": [
+      {
+        "id": "dd66738a0b587968",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "ce36f651a0654ab0",
+            "type": "leaf",
+            "state": {
+              "type": "graph",
+              "state": {},
+              "icon": "lucide-git-fork",
+              "title": "Podgląd grafu"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "4b52ed91efe9fb1f",
+    "type": "split",
+    "children": [
+      {
+        "id": "d3071a82a1bf7d61",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "d3c2d91aa45bd041",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false
+              },
+              "icon": "lucide-folder-closed",
+              "title": "Przeglądarka plików"
+            }
+          },
+          {
+            "id": "0fd0e9f477b2e9b4",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "Wyszukiwarka"
+            }
+          },
+          {
+            "id": "c9c8d2a80e59baf6",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {},
+              "icon": "lucide-bookmark",
+              "title": "Ulubione"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300
+  },
+  "right": {
+    "id": "c6ea194c2beb3709",
+    "type": "split",
+    "children": [
+      {
+        "id": "08f4ef87fff975ff",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "436c1e11ecb5edde",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "file": "initial.md",
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "Linki zwrotne do initial"
+            }
+          },
+          {
+            "id": "5563f705cd737294",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "file": "initial.md",
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "Łącza wychodzące od initial"
+            }
+          },
+          {
+            "id": "178060c774fe3d40",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "Tagi"
+            }
+          },
+          {
+            "id": "6c1f547f22b5c34c",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "Wszystkie atrybuty"
+            }
+          },
+          {
+            "id": "8716c8443713fea9",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "file": "initial.md",
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "Konspekt initial"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:Otwórz okno szybkiego wyboru": false,
+      "graph:Otwórz podgląd grafu": false,
+      "canvas:Stwórz nową tablicę": false,
+      "daily-notes:Otwórz dzisiejszy dziennik": false,
+      "templates:Wstaw szablon": false,
+      "command-palette:Otwórz listę poleceń": false,
+      "bases:Stwórz nową bazę danych": false
+    }
+  },
+  "active": "ce36f651a0654ab0",
+  "lastOpenFiles": [
+    "_engine/web-app/public/lesson2_audio.m4a",
+    "_engine/web-app/public/lessons/lesson-3.md",
+    "_engine/web-app/public/lessons/lesson-2.md",
+    "_engine/web-app/public/lessons/lesson-1.md",
+    "_engine/web-app/public/lesson1_audio.m4a",
+    "_engine/web-app/public/lesson-1_audio.m4a",
+    "_engine/web-app/public/multimedia_status.json",
+    "_engine/web-app/public/course_metadata.json",
+    "_engine/web-app/server.cjs",
+    "_engine/web-app/server.js",
+    "_engine/web-app/node_modules/math-intrinsics/test/index.js",
+    "_engine/web-app/node_modules/math-intrinsics/constants/maxValue.js",
+    "_engine/web-app/node_modules/math-intrinsics/constants/maxValue.d.ts",
+    "_engine/web-app/node_modules/math-intrinsics/constants/maxSafeInteger.js",
+    "_engine/web-app/node_modules/math-intrinsics/README.md",
+    "_engine/web-app/node_modules/math-intrinsics/CHANGELOG.md",
+    "_engine/web-app/node_modules/media-typer/README.md",
+    "_engine/web-app/node_modules/media-typer/HISTORY.md",
+    "_engine/web-app/node_modules/dunder-proto/README.md",
+    "_engine/web-app/node_modules/dunder-proto/CHANGELOG.md",
+    "_engine/web-app/node_modules/hasown/README.md",
+    "_engine/web-app/node_modules/hasown/CHANGELOG.md",
+    "_engine/web-app/node_modules/has-symbols/README.md",
+    "_engine/web-app/node_modules/has-symbols/CHANGELOG.md",
+    "_engine/web-app/node_modules/gopd/README.md",
+    "_engine/web-app/node_modules/gopd/CHANGELOG.md",
+    "_engine/web-app/node_modules/get-proto/README.md",
+    "_engine/web-app/node_modules/get-proto/CHANGELOG.md",
+    "_engine/web-app/node_modules/es-object-atoms/README.md",
+    "_engine/web-app/node_modules/es-object-atoms/CHANGELOG.md",
+    "_engine/web-app/node_modules/es-define-property/README.md",
+    "_engine/web-app/node_modules/es-define-property/CHANGELOG.md",
+    "_engine/web-app/node_modules/function-bind/README.md",
+    "_engine/web-app/node_modules/function-bind/CHANGELOG.md",
+    "_engine/web-app/node_modules/call-bind-apply-helpers/README.md",
+    "_engine/web-app/node_modules/call-bind-apply-helpers/CHANGELOG.md",
+    "_engine/scripts/node_modules/playwright-core/lib/vite/traceViewer/playwright-logo.svg",
+    "_engine/scripts/node_modules/playwright-core/lib/vite/recorder/playwright-logo.svg",
+    "_engine/scripts/node_modules/playwright-core/lib/tools/dashboard/appIcon.png",
+    "_engine/scripts/node_modules/playwright-core/lib/server/chromium/appIcon.png",
+    "_engine/web-app/src/assets/vite.svg",
+    "_engine/web-app/src/assets/react.svg",
+    "_engine/web-app/src/assets/hero.png",
+    "_engine/web-app/public/favicon.svg",
+    "_engine/web-app/public/icons.svg",
+    "99_Archive/Bez nazwy.canvas",
+    "_engine/learn/frontend/src/assets/vite.svg",
+    "Bez nazwy.canvas"
+  ]
+}
